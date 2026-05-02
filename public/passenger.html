@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passenger Dashboard — BusFlow</title>
+  <meta name="description" content="Browse available buses, book seats, and manage your bookings on BusFlow." />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="container">
+    <!-- Nav Bar -->
+    <div class="nav">
+      <h1>
+        <span class="nav-icon"></span>
+        Passenger Hub
+      </h1>
+      <div class="nav-actions">
+        <div class="nav-user" id="navUser">
+          <div class="avatar" id="userAvatar"></div>
+          <div class="user-info">
+            <div class="user-name" id="userName"></div>
+            <div class="user-role">PASSENGER</div>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" onclick="logout()" style="width:auto;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-label">Available Buses</div>
+        <div class="stat-value" id="statBuses">—</div>
+        <div class="stat-sub">with open seats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">My Bookings</div>
+        <div class="stat-value" id="statBookings">—</div>
+        <div class="stat-sub">total reservations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Spent</div>
+        <div class="stat-value" id="statSpent">—</div>
+        <div class="stat-sub">across all trips</div>
+      </div>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid two-col">
+      <!-- Available Buses -->
+      <section>
+        <h2><span class="h2-icon"></span> Available Buses</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bus</th>
+                <th>Operator</th>
+                <th>Seats</th>
+                <th>Price</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="busesTable">
+              <tr>
+                <td colspan="5" class="empty-state">
+                  <div class="empty-icon"></div>
+                  <p>Loading buses...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Book Seats -->
+      <section>
+        <h2><span class="h2-icon"></span> Quick Book</h2>
+
+        <div class="input-group">
+          <label for="busId">Bus ID</label>
+          <input id="busId" type="number" min="1" placeholder="Enter bus ID from the table" />
+        </div>
+
+        <div class="input-group">
+          <label for="seatsBooked">Number of Seats</label>
+          <input id="seatsBooked" type="number" min="1" value="1" placeholder="How many seats?" />
+        </div>
+
+        <button onclick="bookSeats()" id="bookBtn">
+           Book Seats
+        </button>
+
+        <div id="msg" class="msg" style="display:none;"></div>
+      </section>
+    </div>
+
+    <!-- Booking History -->
+    <section style="margin-top:20px;">
+      <h2><span class="h2-icon"></span> My Bookings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Bus</th>
+              <th>Seats</th>
+              <th>Total Cost</th>
+              <th>Booked On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable">
+            <tr>
+              <td colspan="6" class="empty-state">
+                <div class="empty-icon"></div>
+                <p>No bookings yet</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/passenger.js"></script>
+</body>
+
+</html>

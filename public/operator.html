@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator Dashboard — BusFlow</title>
+  <meta name="description" content="Manage your bus fleet and view booking details on BusFlow operator dashboard." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="container">
+    <!-- Nav Bar -->
+    <div class="nav">
+      <h1>
+        <span class="nav-icon"></span>
+        Operator Dashboard
+      </h1>
+      <div class="nav-actions">
+        <div class="nav-user" id="navUser">
+          <div class="avatar" id="userAvatar"></div>
+          <div class="user-info">
+            <div class="user-name" id="userName"></div>
+            <div class="user-role">OPERATOR</div>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" onclick="logout()" style="width:auto;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-label">My Buses</div>
+        <div class="stat-value" id="statBuses">—</div>
+        <div class="stat-sub">in your fleet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Capacity</div>
+        <div class="stat-value" id="statCapacity">—</div>
+        <div class="stat-sub">total seats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Seats Booked</div>
+        <div class="stat-value" id="statBooked">—</div>
+        <div class="stat-sub">across all buses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Revenue</div>
+        <div class="stat-value" id="statRevenue">—</div>
+        <div class="stat-sub">estimated total</div>
+      </div>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid two-col">
+      <!-- Add Bus -->
+      <section>
+        <h2><span class="h2-icon"></span> Add New Bus</h2>
+
+        <div class="input-group">
+          <label for="busName">Bus Name / Route</label>
+          <input id="busName" type="text" placeholder="e.g. Delhi → Mumbai Express" />
+        </div>
+
+        <div class="input-group">
+          <label for="seats">Total Seats</label>
+          <input id="seats" type="number" min="1" placeholder="e.g. 40" />
+        </div>
+
+        <div class="input-group">
+          <label for="price">Ticket Price (₹)</label>
+          <input id="price" type="number" min="1" step="0.01" placeholder="e.g. 599.00" />
+        </div>
+
+        <button onclick="addBus()" id="addBusBtn">
+           Register Bus
+        </button>
+
+        <div id="msg" class="msg" style="display:none;"></div>
+      </section>
+
+      <!-- My Buses -->
+      <section>
+        <h2><span class="h2-icon">🅱️</span> My Fleet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Bus Name</th>
+                <th>Capacity</th>
+                <th>Available</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="myBuses">
+              <tr><td colspan="5" class="empty-state"><div class="empty-icon"></div><p>Loading fleet...</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Booking Details -->
+    <section style="margin-top:20px;">
+      <h2><span class="h2-icon"></span> Booking Analytics</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bus</th>
+              <th>Capacity</th>
+              <th>Booked</th>
+              <th>Available</th>
+              <th>Passenger</th>
+              <th>Contact</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTable">
+            <tr><td colspan="7" class="empty-state"><div class="empty-icon"></div><p>No bookings yet</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/operator.js"></script>
+</body>
+</html>

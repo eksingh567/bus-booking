@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Command Center — BusFlow</title>
+  <meta name="description" content="BusFlow admin dashboard for managing operators, buses, and system users." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="container">
+    <!-- Nav Bar -->
+    <div class="nav">
+      <h1>
+        <span class="nav-icon"></span>
+        Admin Command Center
+      </h1>
+      <div class="nav-actions">
+        <div class="nav-user" id="navUser">
+          <div class="avatar" id="userAvatar"></div>
+          <div class="user-info">
+            <div class="user-name" id="userName"></div>
+            <div class="user-role">ADMIN</div>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" onclick="logout()" style="width:auto;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value" id="statUsers">—</div>
+        <div class="stat-sub">in the system</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Operators</div>
+        <div class="stat-value" id="statOperators">—</div>
+        <div class="stat-sub">active operators</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fleet Size</div>
+        <div class="stat-value" id="statBuses">—</div>
+        <div class="stat-sub">registered buses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Seats</div>
+        <div class="stat-value" id="statSeats">—</div>
+        <div class="stat-sub">across all buses</div>
+      </div>
+    </div>
+
+    <!-- Two Column Grid -->
+    <div class="grid two-col">
+      <!-- Add Operator -->
+      <section>
+        <h2><span class="h2-icon"></span> Add Operator</h2>
+
+        <div class="input-group">
+          <label for="opName">Operator Name</label>
+          <input id="opName" type="text" placeholder="Full name" />
+        </div>
+
+        <div class="input-group">
+          <label for="opEmail">Email Address</label>
+          <input id="opEmail" type="email" placeholder="operator@company.com" />
+        </div>
+
+        <div class="input-group">
+          <label for="opPassword">Password</label>
+          <input id="opPassword" type="password" placeholder="Secure password" />
+        </div>
+
+        <button onclick="addOperator()" id="addOpBtn">
+           Create Operator Account
+        </button>
+
+        <div id="msg" class="msg" style="display:none;"></div>
+      </section>
+
+      <!-- System Users -->
+      <section>
+        <h2><span class="h2-icon"></span> System Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr><td colspan="4" class="empty-state"><div class="empty-icon"></div><p>Loading users...</p></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- All Buses -->
+    <section style="margin-top:20px;">
+      <h2><span class="h2-icon"></span> Fleet Overview</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Bus Name</th>
+              <th>Operator</th>
+              <th>Capacity</th>
+              <th>Available</th>
+              <th>Ticket Price</th>
+            </tr>
+          </thead>
+          <tbody id="busesTable">
+            <tr><td colspan="6" class="empty-state"><div class="empty-icon"></div><p>Loading fleet...</p></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

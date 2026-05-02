@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — BusFlow</title>
+  <meta name="description" content="Create your BusFlow passenger account and start booking bus tickets instantly." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="logo">
+        <div class="icon"></div>
+        <h1>Create Account</h1>
+        <p>Join BusFlow as a passenger</p>
+      </div>
+
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" placeholder="John Doe" autocomplete="name" />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Choose a strong password" autocomplete="new-password" />
+      </div>
+
+      <button id="registerBtn">
+        Create Account →
+      </button>
+
+      <p class="small">
+        Already registered? <a href="/login.html">Sign in</a>
+      </p>
+
+      <div id="msg" class="msg" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

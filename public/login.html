@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — BusFlow</title>
+  <meta name="description" content="Sign in to your BusFlow account to manage bookings, buses, and more." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="logo">
+        <div class="icon"></div>
+        <h1>BusFlow</h1>
+        <p>Sign in to your account</p>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button id="loginBtn">
+        Sign In →
+      </button>
+
+      <p class="small">
+        New passenger? <a href="/register.html">Create an account</a>
+      </p>
+
+      <div id="msg" class="msg" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
