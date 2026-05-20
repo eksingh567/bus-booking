@@ -13,6 +13,16 @@
 ## 🌟 Overview
 A rigorous and secure mini-project demonstrating a functionally complete bus ticket system built on an Express.js backend and MySQL relational database. It features Admin, Operator, and Passenger roles for full fleet management.
 
+## 🚀 Deployment (Render)
+
+This repository includes a `render.yaml` file for automated deployment as a Node.js Web Service on [Render](https://render.com).
+
+**Live Link:** [https://bus-booking.onrender.com](https://bus-booking.onrender.com) *(Update this with your actual Render URL after deploying)*
+
+> **Note on Database:** Render natively provides PostgreSQL, but this app is built with MySQL. To deploy successfully on Render:
+> 1. Create a free MySQL database on a provider like [Aiven](https://aiven.io/mysql).
+> 2. Add your database credentials (`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) to your Render Web Service Environment Variables.
+
 ## 🚀 How to Run This Project
 
 ### 1. Prerequisites
